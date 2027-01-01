@@ -1,0 +1,14 @@
+source,mode,keys,metric,p50_ms,p95_ms,count,total,peak_mib
+runs/orchestra-250/index.json,P250_native,10000,read,78.8177975,108.5566027,100,100,3011.5068359375
+runs/orchestra-254/scale.json,P254_native,100000,read,34.342792,44.354959699999995,99,100,3116.54931640625
+runs/orchestra-254/fast.json,P254_deferred,,put,0.027049,0.07109399999999994,,200,
+runs/orchestra-255/scale.json,P255_native,200000,read,19.805598,23.871965999999997,986,1000,3203.830078125
+runs/orchestra-256/scale.json,P256_exact,200000,read,0.0455495,0.08519805,1000,1000,3203.322265625
+runs/orchestra-256/writes.json,P256_insert,25000,put,0.132848,0.19806699999999997,,100,
+runs/orchestra-256/writes.json,P256_update,25000,put,0.135048,0.197807,,100,
+runs/orchestra-254/semantic.json,P254,,leaks,,,4,32,
+runs/orchestra-254/semantic.json,P254,,retained,,,5,32,
+runs/orchestra-255/semantic.json,P255,,leaks,,,0,64,
+runs/orchestra-255/semantic.json,P255,,retained,,,64,64,
+runs/orchestra-256/semantic.json,P256,,leaks,,,0,64,
+runs/orchestra-256/semantic.json,P256,,retained,,,64,64,

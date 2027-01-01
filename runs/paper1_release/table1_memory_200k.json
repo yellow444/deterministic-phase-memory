@@ -1,0 +1,145 @@
+[
+  {
+    "source": "runs/orchestra-250/index.json",
+    "mode": "P250_native",
+    "keys": 10000,
+    "metric": "read",
+    "p50_ms": 78.8177975,
+    "p95_ms": 108.5566027,
+    "count": 100,
+    "total": 100,
+    "peak_mib": 3011.5068359375
+  },
+  {
+    "source": "runs/orchestra-254/scale.json",
+    "mode": "P254_native",
+    "keys": 100000,
+    "metric": "read",
+    "p50_ms": 34.342792,
+    "p95_ms": 44.354959699999995,
+    "count": 99,
+    "total": 100,
+    "peak_mib": 3116.54931640625
+  },
+  {
+    "source": "runs/orchestra-254/fast.json",
+    "mode": "P254_deferred",
+    "keys": null,
+    "metric": "put",
+    "p50_ms": 0.027049,
+    "p95_ms": 0.07109399999999994,
+    "count": null,
+    "total": 200,
+    "peak_mib": null
+  },
+  {
+    "source": "runs/orchestra-255/scale.json",
+    "mode": "P255_native",
+    "keys": 200000,
+    "metric": "read",
+    "p50_ms": 19.805598,
+    "p95_ms": 23.871965999999997,
+    "count": 986,
+    "total": 1000,
+    "peak_mib": 3203.830078125
+  },
+  {
+    "source": "runs/orchestra-256/scale.json",
+    "mode": "P256_exact",
+    "keys": 200000,
+    "metric": "read",
+    "p50_ms": 0.0455495,
+    "p95_ms": 0.08519805,
+    "count": 1000,
+    "total": 1000,
+    "peak_mib": 3203.322265625
+  },
+  {
+    "source": "runs/orchestra-256/writes.json",
+    "mode": "P256_insert",
+    "keys": 25000,
+    "metric": "put",
+    "p50_ms": 0.132848,
+    "p95_ms": 0.19806699999999997,
+    "count": null,
+    "total": 100,
+    "peak_mib": null
+  },
+  {
+    "source": "runs/orchestra-256/writes.json",
+    "mode": "P256_update",
+    "keys": 25000,
+    "metric": "put",
+    "p50_ms": 0.135048,
+    "p95_ms": 0.197807,
+    "count": null,
+    "total": 100,
+    "peak_mib": null
+  },
+  {
+    "source": "runs/orchestra-254/semantic.json",
+    "mode": "P254",
+    "keys": null,
+    "metric": "leaks",
+    "p50_ms": null,
+    "p95_ms": null,
+    "count": 4,
+    "total": 32,
+    "peak_mib": null
+  },
+  {
+    "source": "runs/orchestra-254/semantic.json",
+    "mode": "P254",
+    "keys": null,
+    "metric": "retained",
+    "p50_ms": null,
+    "p95_ms": null,
+    "count": 5,
+    "total": 32,
+    "peak_mib": null
+  },
+  {
+    "source": "runs/orchestra-255/semantic.json",
+    "mode": "P255",
+    "keys": null,
+    "metric": "leaks",
+    "p50_ms": null,
+    "p95_ms": null,
+    "count": 0,
+    "total": 64,
+    "peak_mib": null
+  },
+  {
+    "source": "runs/orchestra-255/semantic.json",
+    "mode": "P255",
+    "keys": null,
+    "metric": "retained",
+    "p50_ms": null,
+    "p95_ms": null,
+    "count": 64,
+    "total": 64,
+    "peak_mib": null
+  },
+  {
+    "source": "runs/orchestra-256/semantic.json",
+    "mode": "P256",
+    "keys": null,
+    "metric": "leaks",
+    "p50_ms": null,
+    "p95_ms": null,
+    "count": 0,
+    "total": 64,
+    "peak_mib": null
+  },
+  {
+    "source": "runs/orchestra-256/semantic.json",
+    "mode": "P256",
+    "keys": null,
+    "metric": "retained",
+    "p50_ms": null,
+    "p95_ms": null,
+    "count": 64,
+    "total": 64,
+    "peak_mib": null
+  }
+]

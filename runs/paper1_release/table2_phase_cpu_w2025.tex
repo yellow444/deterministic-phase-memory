@@ -1,0 +1,20 @@
+\begingroup\footnotesize\setlength{\tabcolsep}{2pt}
+\begin{tabular}{lrrrrrrr}
+\hline
+Mode & Tokens & Correct & Gated & False & False gated & Seconds & Speedup \\
+\hline
+dictionary & 4096 & 351 & 351 & 0 & 0 & 12.783 & 1 \\
+phase\_numpy & 4096 & 351 & 351 & 0 & 0 & 7.7025 & 1.66 \\
+phase\_native & 4096 & 351 & 351 & 0 & 0 & 0.71066 & 17.988 \\
+phase\_05 & 4096 & 247 & 222 & 0 & 0 & 0.66834 & 19.127 \\
+dictionary & 8192 & 344 & 343 & 0 & 0 & 25.913 & 1 \\
+phase\_numpy & 8192 & 348 & 346 & 0 & 0 & 15.081 & 1.718 \\
+phase\_native & 8192 & 348 & 346 & 0 & 0 & 0.97367 & 26.614 \\
+phase\_05 & 8192 & 164 & 133 & 0 & 0 & 0.92607 & 27.982 \\
+dictionary & 16384 & 328 & 322 & 0 & 0 & 54.284 & 1 \\
+phase\_numpy & 16384 & 339 & 332 & 0 & 0 & 31.073 & 1.747 \\
+phase\_native & 16384 & 339 & 332 & 0 & 0 & 1.4501 & 37.434 \\
+phase\_05 & 16384 & 69 & 55 & 0 & 0 & 1.4007 & 38.755 \\
+\hline
+\end{tabular}
+\endgroup

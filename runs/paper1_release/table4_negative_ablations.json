@@ -1,0 +1,128 @@
+[
+  {
+    "source": "runs/orchestra-280/retry/Base_control/curve.json",
+    "model": "Base_control",
+    "metric": "test_ppl_15M",
+    "value": 92.85105224792903,
+    "total": null
+  },
+  {
+    "source": "runs/orchestra-280/retry/Base_direct/curve.json",
+    "model": "Base_direct",
+    "metric": "test_ppl_15M",
+    "value": 92.78025621561014,
+    "total": null
+  },
+  {
+    "source": "runs/orchestra-280/retry/Base_residual/curve.json",
+    "model": "Base_residual",
+    "metric": "test_ppl_15M",
+    "value": 92.9163360409651,
+    "total": null
+  },
+  {
+    "source": "runs/orchestra-280/retry/Pro_control/curve.json",
+    "model": "Pro_control",
+    "metric": "test_ppl_15M",
+    "value": 74.18799513896626,
+    "total": null
+  },
+  {
+    "source": "runs/orchestra-280/retry/Pro_direct/curve.json",
+    "model": "Pro_direct",
+    "metric": "test_ppl_15M",
+    "value": 74.42250699967549,
+    "total": null
+  },
+  {
+    "source": "runs/orchestra-280/retry/Pro_residual/curve.json",
+    "model": "Pro_residual",
+    "metric": "test_ppl_15M",
+    "value": 74.37215815613688,
+    "total": null
+  },
+  {
+    "source": "runs/orchestra-281/scores.json",
+    "model": "global4",
+    "metric": "homonym",
+    "value": 121,
+    "total": 300
+  },
+  {
+    "source": "runs/orchestra-281/scores.json",
+    "model": "global4",
+    "metric": "natural",
+    "value": 48,
+    "total": 100
+  },
+  {
+    "source": "runs/orchestra-281/scores.json",
+    "model": "global4",
+    "metric": "false",
+    "value": 29,
+    "total": 300
+  },
+  {
+    "source": "runs/orchestra-281/scores.json",
+    "model": "p256",
+    "metric": "homonym",
+    "value": 148,
+    "total": 300
+  },
+  {
+    "source": "runs/orchestra-281/scores.json",
+    "model": "p256",
+    "metric": "natural",
+    "value": 25,
+    "total": 100
+  },
+  {
+    "source": "runs/orchestra-281/scores.json",
+    "model": "p256",
+    "metric": "false",
+    "value": 5,
+    "total": 300
+  },
+  {
+    "source": "runs/orchestra-281/scores.json",
+    "model": "scoped4",
+    "metric": "homonym",
+    "value": 127,
+    "total": 300
+  },
+  {
+    "source": "runs/orchestra-281/scores.json",
+    "model": "scoped4",
+    "metric": "natural",
+    "value": 35,
+    "total": 100
+  },
+  {
+    "source": "runs/orchestra-281/scores.json",
+    "model": "scoped4",
+    "metric": "false",
+    "value": 7,
+    "total": 300
+  },
+  {
+    "source": "runs/paper1_release/p281_error_breakdown.json",
+    "model": "scoped4",
+    "metric": "qwen_x",
+    "value": 200,
+    "total": 200
+  },
+  {
+    "source": "runs/paper1_release/p281_error_breakdown.json",
+    "model": "scoped4",
+    "metric": "native_threshold_refusals",
+    "value": 0,
+    "total": 200
+  },
+  {
+    "source": "runs/paper1_release/p281_error_breakdown.json",
+    "model": "scoped4",
+    "metric": "refused_with_key",
+    "value": 173,
+    "total": 200
+  }
+]

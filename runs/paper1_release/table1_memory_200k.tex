@@ -1,0 +1,21 @@
+\begingroup\footnotesize\setlength{\tabcolsep}{2pt}
+\begin{tabular}{lrrrrrrr}
+\hline
+Run & Keys & Metric & p50 ms & p95 ms & Count & N & MiB \\
+\hline
+P250\_native & 10000 & read & 78.818 & 108.56 & 100 & 100 & 3011.5 \\
+P254\_native & 100000 & read & 34.343 & 44.355 & 99 & 100 & 3116.5 \\
+P254\_deferred & n/a & put & 0.027049 & 0.071094 & n/a & 200 & n/a \\
+P255\_native & 200000 & read & 19.806 & 23.872 & 986 & 1000 & 3203.8 \\
+P256\_exact & 200000 & read & 0.045549 & 0.085198 & 1000 & 1000 & 3203.3 \\
+P256\_insert & 25000 & put & 0.13285 & 0.19807 & n/a & 100 & n/a \\
+P256\_update & 25000 & put & 0.13505 & 0.19781 & n/a & 100 & n/a \\
+P254 & n/a & leaks & n/a & n/a & 4 & 32 & n/a \\
+P254 & n/a & retained & n/a & n/a & 5 & 32 & n/a \\
+P255 & n/a & leaks & n/a & n/a & 0 & 64 & n/a \\
+P255 & n/a & retained & n/a & n/a & 64 & 64 & n/a \\
+P256 & n/a & leaks & n/a & n/a & 0 & 64 & n/a \\
+P256 & n/a & retained & n/a & n/a & 64 & 64 & n/a \\
+\hline
+\end{tabular}
+\endgroup

@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite this release using the metadata below."
+title: "Deterministic Phase Memory"
+type: software
+authors:
+  - family-names: Sitnikov
+    given-names: Maksim
+    orcid: "https://orcid.org/0009-0006-0737-3688"
+version: "1.0.0"
+license: MIT
+repository-code: "https://github.com/yellow444/deterministic-phase-memory"
+# Insert the verified software DOI after deposit.
+# doi: "ZENODO_DOI"
+# For a separate paper DOI, use preferred-citation instead.
