@@ -2,6 +2,8 @@
 
 Maksim Sitnikov · Research release v1
 
+[Zenodo preprint v1.0](https://doi.org/10.5281/zenodo.25877603) · [PDF](paper/paper1_v1_zenodo.pdf) · [LaTeX source](paper/paper1_v1_zenodo.tex)
+
 This repository rebuilds four tables and their figures from recorded measurements. It also provides CPU tests for the versioned memory, provenance graph and native phase write kernel. The reconstruction needs no model weights, training corpus or network service.
 
 ## Architecture

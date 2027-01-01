@@ -1,0 +1,99 @@
+\documentclass[10pt,a4paper]{article}
+\pdfcompresslevel=3
+\usepackage[margin=20mm]{geometry}
+\usepackage{graphicx,amsmath,hyperref}
+\hypersetup{hidelinks,pdfauthor={Maksim Sitnikov},pdftitle={Deterministic Phase Memory with Versioned Records and Provenance-Based Revocation}}
+\newcommand{\datafile}[1]{\input{runs/paper1_release/table#1.tex}}
+\newcommand{\plot}[1]{\par\medskip\noindent\includegraphics[width=\linewidth]{runs/paper1_release/paper1_#1.pdf}\par}
+\title{Deterministic Phase Memory with Versioned Records and Provenance-Based Revocation}
+\author{Maksim Sitnikov\\\small\url{https://orcid.org/0009-0006-0737-3688}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+When a source is withdrawn, a memory system must stop returning claims derived from it while preserving unrelated records. We examine versioned slots, a provenance graph and a native phase write kernel in separate experiments. In a registry of 200,000 keys, exact lookup returned 1,000 of 1,000 correct results with a median latency of 0.04555 ms and a 95th percentile of 0.08520 ms. In 64 revocation checks, no withdrawn claim was returned and all 64 neighboring records were retained. A separate deferred write test measured a median acknowledgment time of 0.02705 ms before indexing. At 16,384 tokens, the native CPU implementation completed the write and read workload in 1.450 s versus 54.284 s for the dictionary baseline, a 37.43-fold speedup. It recovered 339 of 384 chains, with 332 retained after gating and no false answers in 1,536 negative checks. Earlier revocation failures and errors in model-assisted field selection delimit these results. The measurements concern retrieval from the tested stores and do not establish erasure from model weights or other copies.
+\end{abstract}
+\section{What a withdrawal changes}
+Consider a support agent that stores a delivery address and a routing instruction inferred from it. Withdrawing the address should invalidate the instruction. A separate billing record should remain accessible. Testing only whether the original key disappears would miss the derived instruction. We therefore count both disclosures and retained neighbors.
+ 
+\paragraph{Versioned slots.}
+VersionCube stores a triple $(x,v,s)$ of value, version and source in each of 32 slots per batch item. A newer version replaces the triple. An identical replay is accepted, while a conflicting write at the same version is rejected. Negative values or sources hide the slot from both direct and phase reads. With orthogonal one-hot addresses, the inner product of two addresses is one for the same slot and zero otherwise.
+
+\paragraph{Provenance.}
+An edge $u\to v$ records that a claim $v$ depends on $u$. For a revoked source $s$, the affected set is
+\[
+ R(s)=\{s\}\cup\{v: \text{a directed path leads from }s\text{ to }v\}.
+\]
+A traversal marks visited nodes to terminate on cycles. Name resolution can still identify a revoked node, so a reader must check its active status before returning its value. This rule depends on recording the relevant edges. Independent copies outside the graph require separate handling.
+
+\paragraph{Scope.}
+The slot store and graph are standalone components. The registry measurements use a separate deployment. The CPU phase benchmark uses a different state layout and tests chain retrieval. The language model experiments provide context for the limits of learned prediction.
+\clearpage
+\section{Registry performance and revocation}
+The exact path uses a known key and bypasses inference. The native path includes model-assisted retrieval. At 200,000 keys the two paths returned 1,000 and 986 correct answers respectively. Their timings include different operations. The native runs at different sizes also come from different releases, so the change in latency cannot be attributed to key count alone.
+
+\begin{center}
+\textbf{Table 1.} Registry measurements by run. Count records correct reads, leaks or retained neighbors.\\[4pt]
+\datafile{1_memory_200k}
+\end{center}
+\plot{memory_200k}
+\noindent\textbf{Figure 1.} Registry measurements for the recorded workloads.
+
+\paragraph{Write completion.}
+P254 acknowledged 200 deferred writes before indexing finished. P256 measured 100 inserts and 100 updates at 25,000 keys. The deferred median measures acknowledgment only. It does not bound the time to the first successful search.
+
+\paragraph{Dependents and duplicates.}
+Source versions link derived chunks to their origins. A test must distinguish a duplicated chunk linked to the withdrawn source from an independently supported record. In P254, four of 32 checks leaked and only five of 32 neighbors survived. P255 and P256 each recorded zero leaks in 64 checks and retained all 64 neighbors. These counts describe the tested cases. They provide no bound on revocation latency.
+\clearpage
+\section{Phase writes and long-context retrieval}
+Each of two banks contains 1,024 cells with 256 scalar entries. A cell holds a $6\times32$ residual block and a 64-dimensional phase signature. For a candidate signature $h$ and incoming phase $p$, the match test compares $(h^\top p)^2$ with $\tau^2\|h\|_2^2$. A high-priority write without a match selects the lower-energy candidate. The implementation updates the residual and phase signature.
+
+\begin{center}
+\textbf{Table 2.} W2-025. Correct counts chains before gating. Gated counts correct chains after gating.\\[4pt]
+\datafile{2_phase_cpu_w2025}
+\end{center}
+\plot{phase_cpu}
+\noindent\textbf{Figure 2.} CPU write and read workload at three context lengths.
+
+\paragraph{Comparison.}
+At 16,384 tokens the native and NumPy paths each recovered 339 of 384 chains. The dictionary recovered 328. The native path accepted 918 of 960 writes. Its speedup is the ratio of total dictionary time to total native time, $54.283842/1.450130\approx37.43$. This comparison covers the paired workload, not language model inference.
+
+\paragraph{Threshold sensitivity.}
+With $\tau=0.9$, gating retained 332 correct chains and produced no false answers across 1,536 negative checks. Lowering the threshold to 0.5 reduced the ungated count to 69. The faster setting therefore carried a substantial accuracy cost.
+\clearpage
+\section{Language model controls}
+\begin{center}
+\textbf{Table 3.} WikiText-103 checkpoints from P258 and P278. FLOPs count matrix operations.\\[4pt]
+\datafile{3_isoflops_300m}
+\end{center}
+\clearpage
+\plot{isoflops}
+\noindent\textbf{Figure 3.} Perplexity at measured checkpoints. Lines connect observations.
+
+\paragraph{Compute budget.}
+At approximately $1.69\times10^{16}$ matrix FLOPs, the six-layer transformer reached test perplexities of 47.422 and 50.092 at 300 million targets. Pro reached 44.386 and 44.835 at 118,239,488 targets. The seed order is 890205 and 890206. Matching this accounting budget leaves differences in the number of targets and elapsed time.
+
+\paragraph{Equal target count.}
+At 100 million targets, the single shared seed 890205 gave 49.623 for 6L23 and 46.495 for Pro. The corresponding training times were 919.21 and 2,690.46 seconds. The 6L23 and reset comparisons each cover one seed. The missing test result at 10 million targets is left unavailable. The 15 million result for 6L23 comes from a separate evaluation of saved weights.
+
+\paragraph{Interpretation.}
+Perplexity measures prediction on held-out text. It cannot determine whether a withdrawn record remains accessible. The registry and chain tests address that question directly through explicit queries and negative cases.
+\clearpage
+\section{Failure modes and reproducibility}
+\begin{center}
+\textbf{Table 4.} P280 prediction ablations and P281 field selection.\\[4pt]
+\datafile{4_negative_ablations}
+\end{center}
+\plot{ablations}
+\noindent\textbf{Figure 4.} Prediction and field selection outcomes.
+
+\paragraph{Interference.}
+The residual correction increased test perplexity from 92.851 to 92.916 for Base and from 74.188 to 74.372 for Pro. In P281, scoped selection returned 162 correct answers, 38 wrong answers and 200 refusals on 400 answerable questions. The correct field was among the four candidates in 173 refusals. The logged selections indicate that the frozen model declined before passing a key to the final reader. The logits were unavailable. Seven of 300 negative cases produced false answers.
+
+\paragraph{Reconstruction.}
+\href{https://github.com/yellow444/deterministic-phase-memory}{The companion repository} includes archived measurements, checksums and component tests. From its root, run the following command to rebuild the tables and figures.
+\begin{center}
+\texttt{python -B -m benchmarks.paper1\_tables}
+\end{center}
+This checks the recorded summaries. Repeating the original deployment experiments would require the original inputs and inference environment.
+\end{document}

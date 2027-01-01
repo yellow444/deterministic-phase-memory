@@ -9,6 +9,12 @@ authors:
 version: "1.0.0"
 license: MIT
 repository-code: "https://github.com/yellow444/deterministic-phase-memory"
-# Insert the verified software DOI after deposit.
-# doi: "ZENODO_DOI"
-# For a separate paper DOI, use preferred-citation instead.
+preferred-citation:
+  type: unpublished
+  title: "Deterministic Phase Memory with Versioned Records and Provenance-Based Revocation"
+  authors:
+    - family-names: Sitnikov
+      given-names: Maksim
+      orcid: "https://orcid.org/0009-0006-0737-3688"
+  doi: "10.5281/zenodo.25877603"
+  year: 2027
