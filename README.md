@@ -12,9 +12,9 @@ Version 2 adds references and corrects the phase matching equation to reflect th
 
 [Preprint v1.0](https://doi.org/10.5281/zenodo.25877603) · [PDF](paper/paper1_v1_zenodo.pdf) · [LaTeX source](paper/paper1_v1_zenodo.tex)
 
-This repository rebuilds four tables and their figures from recorded measurements. It also provides CPU tests for the versioned memory, provenance graph and native phase write kernel. The reconstruction needs no model weights, training corpus or network service.
+What happens to a delivery note when you revoke the address it came from? That is one way to picture the problem. I ran 300 synthetic histories with a secret and an unrelated record in each. With the source links intact, no derived record revealed the secret after revocation. All 300 unrelated records were still readable. I then removed one required link and repeated the test. This time every history leaked. The v3 paper reports this experiment (W2-026) separately from the four tables you can rebuild here.
 
-W2-026 tested 300 synthetic histories. Complete provenance yielded 0 disclosures and retained all 300 neighbors. Omitting the edge from the withdrawn parent exposed the secret in all 300 histories. The paper reports the new stress test separately from the four reconstructed tables.
+To check the results on your own machine, start with the CPU tests below. They cover versioned records, the provenance graph and the native phase write kernel. The scripts rebuild the four tables and figures from saved measurements. You can run them offline without model weights or a training corpus.
 
 ## Architecture
 
